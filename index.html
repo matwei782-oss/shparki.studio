@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="be">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Шпаркі лось — кафе беларускай кухні ў Магілёве | Дранікі, бургеры, піца</title>
+<meta name="description" content="Шпаркі лось — сучасная беларуская кавярня ў Магілёве. Дранік-вежкі, бургеры, піца, кава. Сярэдні чэк 15–20 BYN. Браніраванне сталаў па тэлефоне +375 29 954-77-54.">
+<meta name="keywords" content="кафе Могилев, ресторан Могилев, драники, бургеры, пицца, Шпаркі лось">
+<meta property="og:title" content="Шпаркі лось — кафе беларускай кухні ў Магілёве">
+<meta property="og:description" content="Дранік-вежкі, бургеры, піца і кава. Сярэдні чэк 15–20 BYN.">
+<meta property="og:type" content="restaurant">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🦌</text></svg>">
+
+<!-- Schema.org разметка для поисковиков -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Шпаркі лось",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "вул. Першамайская, 22А",
+    "addressLocality": "Магілёў",
+    "addressCountry": "BY"
+  },
+  "telephone": "+375299547754",
+  "servesCuisine": ["Беларуская", "Еўрапейская"],
+  "priceRange": "15–20 BYN",
+  "openingHours": "Mo-Su 11:00-23:00",
+  "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.5", "reviewCount": "523"}
+}
+</script>
+
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { font-family: system-ui, -apple-system, sans-serif; background:#faf8f5; color:#2c2c2c; line-height:1.6; }
+
+/* ===== Анимация появления страниц при переходе ===== */
+.page { display:none; animation: fadeIn 0.5s ease; }
+.page.active { display:block; }
+@keyframes fadeIn { from { opacity:0; transform: translateY(10px); } to { opacity:1; transform: translateY(0); } }
+
+/* ===== Header ===== */
+.header { display:flex; justify-content:space-between; align-items:center; padding:1rem 5%; background:#fff; box-shadow:0 2px 10px rgba(0,0,0,0.05); position:sticky; top:0; z-index:100; }
+.logo { font-size:1.4rem; font-weight:700; color:#6b4f2e; text-decoration:none; }
+nav { display:flex; gap:1rem; flex-wrap:wrap; }
+nav a { text-decoration:none; color:#555; font-weight:500; transition: color 0.2s; font-size:0.95rem; }
+nav a:hover { color:#6b4f2e; }
+nav a.active-link { color:#6b4f2e; font-weight:700; }
+
+/* ===== Первый экран ===== */
+.hero { text-align:center; padding:5rem 5% 4rem; background: linear-gradient(135deg, #f5efe6, #e8d9c5); }
+.hero h1 { font-size:2.4rem; margin-bottom:1rem; color:#3e2e1f; line-height:1.2; }
+.hero p { font-size:1.1rem; max-width:600px; margin:0 auto; color:#555; }
+.hero-buttons { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:2rem; }
+
+.btn { display:inline-block; padding:0.9rem 2rem; border-radius:40px; text-decoration:none; font-weight:600; transition: transform 0.2s, box-shadow 0.2s; cursor:pointer; border:none; font-size:1rem; }
+.btn:hover { transform: translateY(-3px); box-shadow:0 8px 25px rgba(0,0,0,0.15); }
+.btn-primary { background:#6b4f2e; color:#fff; }
+.btn-secondary { background:#d4a373; color:#fff; }
+.btn-outline { border:2px solid #6b4f2e; color:#6b4f2e; background:transparent; }
+
+/* ===== Секции ===== */
+section { padding:3rem 5%; }
+h1.page-title { padding:2rem 5% 0; font-size:2rem; color:#3e2e1f; }
+h2 { font-size:1.6rem; margin-bottom:1.5rem; color:#3e2e1f; text-align:center; }
+
+/* ===== Каталог ===== */
+.cards { display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap; margin:2rem 0; }
+.card { background:#fff; border-radius:16px; overflow:hidden; width:280px; box-shadow:0 4px 15px rgba(0,0,0,0.08); transition: transform 0.3s; }
+.card:hover { transform: translateY(-5px); }
+.card img { width:100%; height:180px; object-fit:cover; display:block; }
+.card h3 { padding:0.8rem 1rem 0.3rem; font-size:1.1rem; }
+.card p { padding:0 1rem 1rem; font-weight:600; color:#6b4f2e; }
+
+/* ===== FAQ ===== */
+.faq { max-width:800px; margin:0 auto; }
+.faq details { background:#fff; margin-bottom:0.8rem; padding:1rem 1.2rem; border-radius:12px; cursor:pointer; box-shadow:0 2px 8px rgba(0,0,0,0.05); }
+.faq details[open] { box-shadow:0 4px 15px rgba(0,0,0,0.1); }
+.faq summary { font-weight:600; color:#3e2e1f; }
+.faq p { margin-top:0.7rem; color:#555; }
+
+/* ===== Отзывы ===== */
+.reviews { background:#fff; }
+.review { max-width:800px; margin:0 auto 1rem; border-left:4px solid #d4a373; padding:1rem 1.2rem; background:#faf8f5; border-radius:8px; }
+.review .author { font-weight:600; color:#6b4f2e; margin-top:0.5rem; font-size:0.9rem; }
+
+/* ===== Таблицы меню ===== */
+.menu-section { max-width:700px; margin:0 auto 2.5rem; }
+.menu-section h2 { text-align:left; margin-bottom:1rem; }
+.price-table { width:100%; border-collapse:collapse; background:#fff; border-radius:12px; overflow:hidden; box-shadow:0 2px 8px rgba(0,0,0,0.05); }
+.price-table td { padding:0.9rem 1.2rem; border-bottom:1px solid #f0ebe4; }
+.price-table tr:last-child td { border-bottom:none; }
+.price-table td:last-child { text-align:right; font-weight:600; color:#6b4f2e; white-space:nowrap; }
+
+/* ===== Карта ===== */
+.map { margin:1.5rem auto; border-radius:16px; overflow:hidden; max-width:900px; box-shadow:0 4px 15px rgba(0,0,0,0.1); }
+.map iframe { display:block; }
+
+/* ===== Контакты ===== */
+.contact-info { max-width:600px; margin:0 auto 1.5rem; background:#fff; padding:1.5rem; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.05); }
+.contact-info p { margin-bottom:0.8rem; }
+.contact-info a { color:#6b4f2e; font-weight:600; }
+
+/* ===== Спасибо / 404 ===== */
+.thanks-box { text-align:center; padding:6rem 5%; min-height:60vh; display:flex; flex-direction:column; justify-content:center; align-items:center; gap:1.5rem; }
+.thanks-box h1 { font-size:2.2rem; color:#3e2e1f; }
+.thanks-box p { font-size:1.1rem; max-width:500px; color:#555; }
+
+/* ===== Privacy ===== */
+.privacy-content { max-width:800px; margin:0 auto; background:#fff; padding:2rem; border-radius:12px; box-shadow:0 2px 8px rgba(0,0,0,0.05); }
+.privacy-content h2 { text-align:left; font-size:1.3rem; margin-top:1.5rem; }
+
+/* ===== Footer ===== */
+footer { text-align:center; padding:2rem 5%; background:#3e2e1f; color:#ccc; font-size:0.9rem; margin-top:3rem; }
+footer a { color:#d4a373; text-decoration:none; }
+footer a:hover { text-decoration:underline; }
+
+/* ===== Липкая кнопка звонка ===== */
+.sticky-call {
+  display:none; position:fixed; bottom:1rem; right:1rem; background:#6b4f2e; color:#fff;
+  padding:1rem 1.5rem; border-radius:50px; text-decoration:none; font-weight:700;
+  box-shadow:0 6px 20px rgba(0,0,0,0.3); z-index:999; animation: pulse 2s infinite;
+}
+@keyframes pulse { 0%,100% { transform:scale(1); } 50% { transform:scale(1.06); } }
+
+/* ===== Мобильная адаптация ===== */
+@media (max-width: 768px) {
+  .sticky-call { display:block; }
+  .hero h1 { font-size:1.7rem; }
+  .hero { padding:3rem 5% 2rem; }
+  nav { gap:0.6rem; }
+  nav a { font-size:0.85rem; }
+  .logo { font-size:1.1rem; }
+  .card { width:100%; max-width:320px; }
+  h1.page-title { font-size:1.5rem; }
+  h2 { font-size:1.3rem; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ ЛИПКАЯ КНОПКА ЗВОНКА (на телефоне) ============ -->
+<a href="tel:+375299547754" class="sticky-call">📞 Пазваніць</a>
+
+<!-- ============ HEADER ============ -->
+<header class="header">
+  <a href="#home" class="logo">🦌 Шпаркі лось</a>
+  <nav>
+    <a href="#home" data-nav="home">Галоўная</a>
+    <a href="#menu" data-nav="menu">Меню</a>
+    <a href="#contacts" data-nav="contacts">Кантакты</a>
+    <a href="#privacy" data-nav="privacy">Канфідэнцыйнасць</a>
+  </nav>
+</header>
+
+<!-- ============ ГЛАВНАЯ ============ -->
+<main class="page active" id="page-home">
+  <section class="hero">
+    <h1>Сучасная беларуская кавярня ў Магілёве</h1>
+    <p>Дранік-вежкі, бургеры, завяртоны, піца і кава. Частуем штодзень з 11:00 да 23:00.</p>
+    <div class="hero-buttons">
+      <a href="tel:+375299547754" class="btn btn-primary">📞 Пазваніць і забраніраваць</a>
+      <a href="#menu" class="btn btn-secondary">🍽 Паглядзець меню</a>
+      <a href="#contacts" class="btn btn-outline">📍 Як дабрацца</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Каталог страў</h2>
+    <div class="cards">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?w=400&q=80" alt="Дранік-вежка з курыцай — фірмовая страва кавярні Шпаркі лось">
+        <h3>Дранік-вежка з курыцай</h3>
+        <p>15,40 BYN</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&q=80" alt="Бургер Шпаркі Лось з дзвюма катлетамі і сырам">
+        <h3>Бургер Шпаркі Лось</h3>
+        <p>22,50 BYN</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?w=400&q=80" alt="Піца Красавік 30 см з курыцай і кукурузай">
+        <h3>Піца Красавік 30 см</h3>
+        <p>18,50 BYN</p>
+      </div>
+    </div>
+    <div style="text-align:center; margin-top:1.5rem;">
+      <a href="#menu" class="btn btn-primary">Поўнае меню →</a>
+    </div>
+  </section>
+
+  <section style="background:#fff;">
+    <h2>Частыя пытанні</h2>
+    <div class="faq">
+      <details><summary>Ці ёсць меню на беларускай мове?</summary><p>Так, усё меню аформлена на беларускай мове. Пры замове на беларускай мове — скідка 10%.</p></details>
+      <details><summary>Які сярэдні чэк?</summary><p>Сярэдні чэк — 15–20 BYN. Ёсць стравы і за 5–10 BYN.</p></details>
+      <details><summary>Ці можна забраніраваць столік?</summary><p>Так, па тэлефоне <a href="tel:+375299547754">+375 29 954-77-54</a> або праз дырэкт у Instagram.</p></details>
+      <details><summary>Ці ёсць дастаўка?</summary><p>Так, уласная кур'ерская служба. Заказ ад 30 BYN — дастаўка па Магілёве бясплатная.</p></details>
+      <details><summary>Дзе вы знаходзіцеся?</summary><p>Магілёў, вул. Першамайская, 22А, цокальны паверх ГЦ «Гранд Цэнтр». <a href="#contacts">Паглядзець на карце</a>.</p></details>
+    </div>
+  </section>
+
+  <section class="reviews">
+    <h2>Што кажуць госці</h2>
+    <div class="review">
+      «Прекрасные пиццы. Быстрое обслуживание с доставкой. Последние года 2 — самое любимое наше кафе»
+      <div class="author">— Ігар, 07.07.2026</div>
+    </div>
+    <div class="review">
+      «Драники 12/10, просто идеально. Меню на беларускай — дополнительный приятный квест»
+      <div class="author">— водгук з Restaurant Guru</div>
+    </div>
+    <div class="review">
+      «Очень вкусная еда! Клиентоориентированность на высшем уровне»
+      <div class="author">— Дана, 04.05.2025</div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ МЕНЮ ============ -->
+<main class="page" id="page-menu">
+  <h1 class="page-title">Меню «Шпаркі лось»</h1>
+  <p style="padding:0.5rem 5% 1.5rem; color:#666;">Усе цэны пазначаны ў беларускіх рублях (BYN).</p>
+
+  <section>
+    <div class="menu-section">
+      <h2>🥔 Дранікі</h2>
+      <table class="price-table">
+        <tr><td>Дранік-вежка з курыцай</td><td>15,40 BYN</td></tr>
+        <tr><td>Дранік-вежка з мясам</td><td>15,60 BYN</td></tr>
+        <tr><td>Дранікі з мачанкай</td><td>17,50 BYN</td></tr>
+        <tr><td>Дранік-сэт №1 (25 шт.)</td><td>78,90 BYN</td></tr>
+      </table>
+    </div>
+
+    <div class="menu-section">
+      <h2>🍔 Бургеры</h2>
+      <table class="price-table">
+        <tr><td>Бургер Шпаркі Лось</td><td>22,50 BYN</td></tr>
+        <tr><td>Бургер з ялавічынай</td><td>17,50 BYN</td></tr>
+        <tr><td>Бургер з курыцай</td><td>17,00 BYN</td></tr>
+      </table>
+    </div>
+
+    <div class="menu-section">
+      <h2>🍕 Піца</h2>
+      <table class="price-table">
+        <tr><td>Піца Красавік 30 см</td><td>18,50 BYN</td></tr>
+        <tr><td>Піца 100 гадоў</td><td>20,50 BYN</td></tr>
+        <tr><td>Піца Маргарыта 30 см</td><td>16,00 BYN</td></tr>
+      </table>
+    </div>
+
+    <div class="menu-section">
+      <h2>☕ Напоі</h2>
+      <table class="price-table">
+        <tr><td>Кава амерыкана</td><td>4,50 BYN</td></tr>
+        <tr><td>Капучына</td><td>5,50 BYN</td></tr>
+        <tr><td>Чай</td><td>3,50 BYN</td></tr>
+        <tr><td>Свежавыціснуты сок</td><td>7,00 BYN</td></tr>
+      </table>
+    </div>
+
+    <div style="text-align:center; margin-top:2rem;">
+      <a href="tel:+375299547754" class="btn btn-primary">📞 Забраніраваць столік</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ КОНТАКТЫ ============ -->
+<main class="page" id="page-contacts">
+  <h1 class="page-title">Як нас знайсці</h1>
+  <section>
+    <div class="contact-info">
+      <p><strong>📍 Адрас:</strong> г. Магілёў, вул. Першамайская, 22А, цокальны паверх ГЦ «Гранд Цэнтр».</p>
+      <p><strong>📞 Тэлефон:</strong> <a href="tel:+375299547754">+375 29 954-77-54</a></p>
+      <p><strong>🕒 Гадзіны працы:</strong> штодзень 11:00–23:00.</p>
+      <p><strong>✉️ Email:</strong> <a href="mailto:hello@shparkilos.by">hello@shparkilos.by</a></p>
+    </div>
+
+    <div class="map">
+      <iframe
+        src="https://yandex.by/map-widget/v1/?text=Могилёв%2C%20Первомайская%2022А&z=16"
+        width="100%" height="400" frameborder="0" allowfullscreen="true"
+        title="Карта: кавярня Шпаркі лось, Магілёў, вул. Першамайская 22А">
+      </iframe>
+    </div>
+
+    <div style="text-align:center; margin-top:1.5rem;">
+      <a href="tel:+375299547754" class="btn btn-primary">📞 Пазваніць</a>
+      <a href="#menu" class="btn btn-outline">🍽 Паглядзець меню</a>
+    </div>
+  </section>
+</main>
+
+<!-- ============ СПАСИБО ============ -->
+<main class="page" id="page-thanks">
+  <div class="thanks-box">
+    <h1>Дзякуй! 🦌</h1>
+    <p>Ваша заяўка прынята. Мы патэлефануем цягам 15 хвілін, каб пацвердзіць браніраванне.</p>
+    <div>
+      <a href="#home" class="btn btn-primary">На галоўную</a>
+      <a href="#menu" class="btn btn-outline">Да меню</a>
+    </div>
+  </div>
+</main>
+
+<!-- ============ ПОЛИТИКА КОНФИДЕНЦИАЛЬНОСТИ ============ -->
+<main class="page" id="page-privacy">
+  <h1 class="page-title">Палітыка канфідэнцыйнасці</h1>
+  <section>
+    <div class="privacy-content">
+      <p>Дата апошняга абнаўлення: 01.01.2026</p>
+      <h2>1. Якія дадзеныя мы збіраем</h2>
+      <p>Мы збіраем толькі неабходныя дадзеныя: імя і тэлефон для браніравання стала. Дадзеныя не перадаюцца трэцім асобам.</p>
+      <h2>2. Як выкарыстоўваем</h2>
+      <p>Выключна для пацверджання браніравання і сувязі з вамі.</p>
+      <h2>3. Cookies</h2>
+      <p>Сайт выкарыстоўвае тэхнічныя cookies для карэктнай працы.</p>
+      <h2>4. Вашы правы</h2>
+      <p>Вы можаце запытаць выдаленне сваіх дадзеных, напісаўшы на <a href="mailto:hello@shparkilos.by">hello@shparkilos.by</a>.</p>
+      <h2>5. Кантакты</h2>
+      <p>Па пытаннях: <a href="tel:+375299547754">+375 29 954-77-54</a>.</p>
+    </div>
+  </section>
+</main>
+
+<!-- ============ 404 ============ -->
+<main class="page" id="page-404">
+  <div class="thanks-box">
+    <h1>404 — Лось заблукаў 🦌</h1>
+    <p>Такая старонка не існуе. Вярніцеся на галоўную або паглядзіце меню.</p>
+    <div>
+      <a href="#home" class="btn btn-primary">На галоўную</a>
+      <a href="#menu" class="btn btn-outline">Да меню</a>
+    </div>
+  </div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <p>© Шпаркі лось, 2026 · <a href="#privacy">Палітыка канфідэнцыйнасці</a> · <a href="tel:+375299547754">+375 29 954-77-54</a></p>
+</footer>
+
+<script>
+// ===== Хэш-роутинг: все страницы в одном файле =====
+const routes = ['home', 'menu', 'contacts', 'thanks', 'privacy', '404'];
+const titles = {
+  home:     'Шпаркі лось — кафе беларускай кухні ў Магілёве | Дранікі, бургеры, піца',
+  menu:     'Меню і цэны — Шпаркі лось, Магілёў | Дранікі, бургеры, піца',
+  contacts: 'Кантакты і як дабрацца — Шпаркі лось, Магілёў',
+  thanks:   'Дзякуй за заяўку — Шпаркі лось',
+  privacy:  'Палітыка канфідэнцыйнасці — Шпаркі лось',
+  '404':    'Старонка не знойдзена — Шпаркі лось'
+};
+
+function showPage(name) {
+  if (!routes.includes(name)) name = '404';
+
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const page = document.getElementById('page-' + name) || document.getElementById('page-404');
+  page.classList.add('active');
+
+  // Уникальный title для каждой "страницы"
+  document.title = titles[name] || titles['404'];
+
+  // Подсветка активной ссылки в навигации
+  document.querySelectorAll('nav a').forEach(a => {
+    a.classList.toggle('active-link', a.dataset.nav === name);
+  });
+
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function router() {
+  const hash = location.hash.replace('#', '') || 'home';
+  showPage(hash);
+}
+
+window.addEventListener('hashchange', router);
+window.addEventListener('DOMContentLoaded', router);
+
+// ===== Демо-обработчик формы заявки (если добавите форму позже) =====
+document.addEventListener('submit', function(e) {
+  if (e.target.matches('form[data-booking]')) {
+    e.preventDefault();
+    location.hash = 'thanks'; // → страница "Спасибо"
+  }
+});
+</script>
+
+</body>
+  </html>
